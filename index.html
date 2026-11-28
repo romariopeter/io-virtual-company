@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kantor Virtual - AI Virtual Company</title>
+<meta name="description" content="Kantor virtual AI Virtual Company: lihat tim dan papan tugas.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9eef0;--floor:#f7f9f9;--wall:#1f3a4d;--ink:#14232d;--muted:#566b78;--line:#c5d1d7;--card:#fff;--accent:#0f8b8d;
+--c-sophia:#e0709a;--c-alex:#3f7fd9;--c-daniel:#6b5bd2;--c-emma:#1fa87a;--c-oliver:#e39a2d;--c-victor:#d65b4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a21;--floor:#16252e;--wall:#8fb3c7;--ink:#e6eef2;--muted:#93a8b4;--line:#2c4250;--card:#1b2d38;--accent:#3cc3c5}}
+:root[data-theme="dark"]{--bg:#0f1a21;--floor:#16252e;--wall:#8fb3c7;--ink:#e6eef2;--muted:#93a8b4;--line:#2c4250;--card:#1b2d38;--accent:#3cc3c5}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
+header{padding:20px 20px 8px;max-width:1100px;margin:0 auto}
+h1{font:700 28px/1.15 "Bricolage Grotesque",Georgia,serif;margin:0 0 4px}
+header p{margin:0;color:var(--muted)}
+main{max-width:1100px;margin:0 auto;padding:12px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.plan{position:relative;background:var(--floor);border:6px solid var(--wall);border-radius:6px;aspect-ratio:4/3;min-height:340px}
+.room{position:absolute;border:3px solid var(--wall);background:color-mix(in srgb,var(--wall) 8%,var(--floor));padding:8px 10px;font:700 13px "Bricolage Grotesque",sans-serif;color:var(--wall)}
+.ceo{left:3%;top:4%;width:30%;height:30%}
+.meet{right:3%;top:4%;width:36%;height:30%}
+.meet i{position:absolute;left:18%;right:18%;top:38%;bottom:14%;background:var(--wall);opacity:.22;border-radius:40px}
+.desk{position:absolute;width:26%;height:19%;border:0;border-radius:6px;background:var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:6px;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.desk:hover{box-shadow:0 0 0 2px var(--col)}
+.desk[aria-pressed="true"]{box-shadow:0 0 0 3px var(--col);background:color-mix(in srgb,var(--col) 14%,var(--card))}
+.desk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.desk b{font:700 14px "Bricolage Grotesque",sans-serif}
+.desk small{font-size:11px;color:var(--muted);line-height:1.2}
+.desk .av{position:absolute;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--col)}
+.desk .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--muted);margin-right:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;align-self:start}
+.panel h2{font:700 20px "Bricolage Grotesque",sans-serif;margin:0}
+.panel .role{color:var(--muted);margin:0 0 12px}
+.panel dl{margin:0}.panel dt{font-weight:600;font-size:14px;margin-top:10px}.panel dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--col,var(--accent)) 18%,transparent);font-size:13px;font-weight:600}
+.note{grid-column:1/-1;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.tasks{grid-column:1/-1}.tasks h2{font:700 20px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
+#tform{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#tform input,#tform select,.tc button,#tform button{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#tform input{flex:1 1 220px}#tform button,.tc button{cursor:pointer}#tform button{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+#tform :disabled,.tc button:disabled{opacity:.45;cursor:not-allowed}
+#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:820px){#board{grid-template-columns:1fr}}
+.col{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:90px}
+.col h3{font:700 15px "Bricolage Grotesque",sans-serif;margin:0 0 8px}
+.tc{border:1px solid var(--line);border-radius:6px;padding:8px;margin-bottom:8px}.tc p{margin:0 0 2px}.tc small{color:var(--muted)}
+.ta{display:flex;gap:6px;margin-top:6px}.tc button{padding:3px 8px;font-size:13px}
+#bmsg{min-height:1.4em;color:var(--muted);font-size:14px;margin:0 0 8px}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes work{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes reveal{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.desk{transition:box-shadow .15s,background .15s}.desk .av{animation:breathe 4s ease-in-out infinite}.desk.active .av{animation:work 1.2s ease-in-out infinite}.desk:hover .av{animation:work .8s ease-in-out infinite}.panel.in{animation:reveal .25s ease-out}}
+</style>
+</head>
+<body>
+<header>
+<h1>Kantor Virtual</h1>
+<p>AI Virtual Company. Pilih meja untuk melihat tugas karyawan.</p>
+</header>
+<main>
+<div class="plan" id="plan" role="group" aria-label="Denah kantor">
+<div class="room ceo">Ruang CEO</div>
+<div class="room meet">Ruang Rapat<i></i></div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+<section class="tasks" aria-label="Papan tugas">
+<h2>Papan Tugas</h2>
+<form id="tform"><input id="ttitle" maxlength="120" placeholder="Judul tugas baru" aria-label="Judul tugas" required><select id="twho" aria-label="Penanggung jawab"></select><button type="submit">Tambah tugas</button></form>
+<p id="bmsg" role="status">Memuat papan tugas...</p>
+<div id="board"></div>
+</section>
+<p class="note">Versi website publik statis. Papan tugas tersimpan di browser perangkat ini saja dan belum diuji VICTOR.</p>
+</main>
+<script>
+var TEAM=[
+{id:"arthur",n:"ARTHUR",r:"Chief Project Manager",c:"#0f8b8d",s:"Aktif",t:"Mengoordinasikan seluruh tim dan melapor kepada CEO.",o:"Laporan proyek untuk CEO",d:"Instruksi CEO",x:"3%",y:"38%"},
+{id:"sophia",n:"SOPHIA",r:"UI/UX Designer",c:"#e0709a",s:"Menunggu persetujuan",t:"VO-001: denah kantor, design system, spesifikasi komponen.",o:"Wireframe, denah, design system",d:"Tidak ada",x:"37%",y:"38%"},
+{id:"alex",n:"ALEX",r:"Frontend Developer",c:"#3f7fd9",s:"Menunggu VO-001",t:"VO-002: implementasi halaman web responsif.",o:"Prototipe HTML/CSS/JS",d:"VO-001",x:"71%",y:"38%"},
+{id:"daniel",n:"DANIEL",r:"Backend Developer",c:"#6b5bd2",s:"Belum dilibatkan",t:"Tidak ada tugas di Fase 1 (data masih statis).",o:"-",d:"Persetujuan data dinamis",x:"3%",y:"62%"},
+{id:"emma",n:"EMMA",r:"AI Engineer",c:"#1fa87a",s:"Belum dilibatkan",t:"Tidak ada tugas di Fase 1 (belum ada fitur AI).",o:"-",d:"Keputusan fitur AI",x:"37%",y:"62%"},
+{id:"oliver",n:"OLIVER",r:"Animation Director",c:"#e39a2d",s:"Menunggu VO-001",t:"VO-003: animasi idle, transisi status, interaksi meja.",o:"Spesifikasi dan aset animasi CSS/SVG",d:"VO-001",x:"71%",y:"62%"},
+{id:"victor",n:"VICTOR",r:"QA & Security Engineer",c:"#d65b4a",s:"Menunggu VO-002 dan VO-003",t:"VO-004: uji fungsi, responsivitas, keamanan dasar.",o:"Laporan pengujian",d:"VO-002, VO-003",x:"37%",y:"82%"}
+];
+var plan=document.getElementById("plan"),panel=document.getElementById("panel");
+function show(m){
+panel.style.setProperty("--col",m.c);panel.classList.remove("in");void panel.offsetWidth;panel.classList.add("in");
+panel.innerHTML='<h2></h2><p class="role"></p><span class="badge"></span><dl><dt>Tugas</dt><dd class="t"></dd><dt>Output</dt><dd class="o"></dd><dt>Ketergantungan</dt><dd class="d"></dd></dl>';
+panel.querySelector("h2").textContent=m.n;
+panel.querySelector(".role").textContent=m.r;
+panel.querySelector(".badge").textContent=m.s;
+panel.querySelector(".t").textContent=m.t;
+panel.querySelector(".o").textContent=m.o;
+panel.querySelector(".d").textContent=m.d;
+}
+TEAM.forEach(function(m){
+var b=document.createElement("button");
+b.className="desk";b.style.cssText="left:"+m.x+";top:"+m.y+";--col:"+m.c;
+b.setAttribute("aria-pressed","false");if(m.s==="Aktif")b.classList.add("active");
+b.innerHTML='<span class="av"></span><b></b><small></small>';
+b.querySelector("b").textContent=m.n;
+b.querySelector("small").textContent=m.r;
+b.onclick=function(){
+plan.querySelectorAll(".desk").forEach(function(x){x.setAttribute("aria-pressed","false")});
+b.setAttribute("aria-pressed","true");show(m);
+};
+plan.appendChild(b);
+});
+show(TEAM[0]);plan.querySelector(".desk").setAttribute("aria-pressed","true");
+var COLS=["Rencana","Dikerjakan","Review","Selesai"],board=document.getElementById("board"),form=document.getElementById("tform"),msg=document.getElementById("bmsg"),sel=document.getElementById("twho"),tasks=[],dbc=null,timer=null;
+TEAM.forEach(function(m){var o=document.createElement("option");o.value=m.n;o.textContent=m.n;sel.appendChild(o)});
+function err(){msg.textContent="Perubahan ditolak. Anda mungkin hanya punya hak baca."}
+function btn(t,f,dis){var b=document.createElement("button");b.type="button";b.textContent=t;b.disabled=!!dis;b.onclick=f;return b}
+function draw(){
+board.textContent="";
+COLS.forEach(function(cn,ci){
+var col=document.createElement("section");col.className="col";
+var h=document.createElement("h3");h.textContent=cn+" ("+tasks.filter(function(t){return t.status===ci}).length+")";col.appendChild(h);
+tasks.filter(function(t){return t.status===ci}).forEach(function(t){
+var c=document.createElement("div");c.className="tc";
+var p=document.createElement("p");p.textContent=t.title;
+var s=document.createElement("small");s.textContent=t.who;
+var r=document.createElement("div");r.className="ta";
+r.appendChild(btn("Mundur",function(){dbc.doc("tasks/"+t.id).update({status:ci-1}).catch(err)},ci===0));
+r.appendChild(btn("Maju",function(){dbc.doc("tasks/"+t.id).update({status:ci+1}).catch(err)},ci===3));
+r.appendChild(btn("Hapus",function(){dbc.doc("tasks/"+t.id).delete().catch(err)}));
+c.appendChild(p);c.appendChild(s);c.appendChild(r);col.appendChild(c)});
+board.appendChild(col)});
+}
+function localMode(){
+var K="avc-tasks";
+function load(){try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return[]}}
+function save(a){try{localStorage.setItem(K,JSON.stringify(a))}catch(e){msg.textContent="Penyimpanan browser penuh atau dinonaktifkan."}}
+function sync(){tasks=load();draw();msg.textContent=tasks.length?"Mode lokal: tugas hanya tersimpan di browser ini.":"Mode lokal: belum ada tugas. Data hanya tersimpan di browser ini."}
+dbc={doc:function(p){var id=p.split("/")[1];return{
+update:function(d){var a=load();a.forEach(function(t){if(t.id===id)Object.assign(t,d)});save(a);sync();return Promise.resolve()},
+delete:function(){save(load().filter(function(t){return t.id!==id}));sync();return Promise.resolve()}}},
+add:function(d){var a=load();d.id="l"+Date.now()+Math.floor(Math.random()*1000);a.push(d);save(a);sync();return Promise.resolve()}};
+sync();
+}
+function off(t){msg.textContent=t;form.querySelectorAll("input,select,button").forEach(function(x){x.disabled=true})}
+draw();
+timer=setTimeout(function(){msg.textContent="Database belum bisa dijangkau. Data mungkin belum terbaru."},10000);
+(window.claude?claude.use("db"):Promise.resolve(null)).then(function(db){
+if(!db){clearTimeout(timer);localMode();return}
+dbc=db.collection("tasks");
+dbc.orderBy("ts").onSnapshot(function(snap){
+if(!snap.metadata.fromCache){clearTimeout(timer);msg.textContent=snap.empty?"Belum ada tugas. Tambahkan tugas pertama.":""}
+tasks=snap.docs.map(function(d){var v=d.data()||{};return{id:d.id,title:String(v.title||""),who:String(v.who||""),status:Number(v.status)||0}});
+draw();
+},function(){clearTimeout(timer);off("Database tidak dapat dibaca. Pastikan Anda masuk ke claude.ai.")});
+}).catch(function(){clearTimeout(timer);off("Database tidak tersedia.")});
+form.onsubmit=function(e){e.preventDefault();
+var t=document.getElementById("ttitle");
+if(!dbc||!t.value.trim())return;
+dbc.add({title:t.value.trim().slice(0,120),who:sel.value,status:0,ts:Date.now()}).then(function(){t.value=""}).catch(err);
+};
+</script>
+</body>
+</html>
