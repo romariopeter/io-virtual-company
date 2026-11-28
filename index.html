@@ -25,7 +25,7 @@ main{max-width:1100px;margin:0 auto;padding:12px 20px 32px;display:grid;grid-tem
 .ceo{left:3%;top:4%;width:30%;height:30%}
 .meet{right:3%;top:4%;width:36%;height:30%}
 .meet i{position:absolute;left:18%;right:18%;top:38%;bottom:14%;background:var(--wall);opacity:.22;border-radius:40px}
-.desk{position:absolute;width:26%;height:19%;border:0;border-radius:6px;background:var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:6px;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.desk{position:absolute;width:26%;height:16%;border:0;border-radius:6px;background:var(--card);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:6px;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
 .desk:hover{box-shadow:0 0 0 2px var(--col)}
 .desk[aria-pressed="true"]{box-shadow:0 0 0 3px var(--col);background:color-mix(in srgb,var(--col) 14%,var(--card))}
 .desk:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -78,13 +78,13 @@ main{max-width:1100px;margin:0 auto;padding:12px 20px 32px;display:grid;grid-tem
 </main>
 <script>
 var TEAM=[
-{id:"arthur",n:"ARTHUR",r:"Chief Project Manager",c:"#0f8b8d",s:"Aktif",t:"Mengoordinasikan seluruh tim dan melapor kepada CEO.",o:"Laporan proyek untuk CEO",d:"Instruksi CEO",x:"3%",y:"38%"},
-{id:"sophia",n:"SOPHIA",r:"UI/UX Designer",c:"#e0709a",s:"Menunggu persetujuan",t:"VO-001: denah kantor, design system, spesifikasi komponen.",o:"Wireframe, denah, design system",d:"Tidak ada",x:"37%",y:"38%"},
-{id:"alex",n:"ALEX",r:"Frontend Developer",c:"#3f7fd9",s:"Menunggu VO-001",t:"VO-002: implementasi halaman web responsif.",o:"Prototipe HTML/CSS/JS",d:"VO-001",x:"71%",y:"38%"},
-{id:"daniel",n:"DANIEL",r:"Backend Developer",c:"#6b5bd2",s:"Belum dilibatkan",t:"Tidak ada tugas di Fase 1 (data masih statis).",o:"-",d:"Persetujuan data dinamis",x:"3%",y:"62%"},
-{id:"emma",n:"EMMA",r:"AI Engineer",c:"#1fa87a",s:"Belum dilibatkan",t:"Tidak ada tugas di Fase 1 (belum ada fitur AI).",o:"-",d:"Keputusan fitur AI",x:"37%",y:"62%"},
-{id:"oliver",n:"OLIVER",r:"Animation Director",c:"#e39a2d",s:"Menunggu VO-001",t:"VO-003: animasi idle, transisi status, interaksi meja.",o:"Spesifikasi dan aset animasi CSS/SVG",d:"VO-001",x:"71%",y:"62%"},
-{id:"victor",n:"VICTOR",r:"QA & Security Engineer",c:"#d65b4a",s:"Menunggu VO-002 dan VO-003",t:"VO-004: uji fungsi, responsivitas, keamanan dasar.",o:"Laporan pengujian",d:"VO-002, VO-003",x:"37%",y:"82%"}
+{id:"arthur",n:"ARTHUR",r:"Chief Project Manager",c:"#0f8b8d",s:"Aktif",t:"Mengoordinasikan seluruh tim dan melapor kepada CEO.",o:"Laporan proyek untuk CEO",d:"Instruksi CEO",x:"3%",y:"37%"},
+{id:"sophia",n:"SOPHIA",r:"UI/UX Designer",c:"#e0709a",s:"Menunggu persetujuan",t:"VO-001: denah kantor, design system, spesifikasi komponen.",o:"Wireframe, denah, design system",d:"Tidak ada",x:"37%",y:"37%"},
+{id:"alex",n:"ALEX",r:"Frontend Developer",c:"#3f7fd9",s:"Menunggu VO-001",t:"VO-002: implementasi halaman web responsif.",o:"Prototipe HTML/CSS/JS",d:"VO-001",x:"71%",y:"37%"},
+{id:"daniel",n:"DANIEL",r:"Backend Developer",c:"#6b5bd2",s:"Belum dilibatkan",t:"Tidak ada tugas di Fase 1 (data masih statis).",o:"-",d:"Persetujuan data dinamis",x:"3%",y:"58%"},
+{id:"emma",n:"EMMA",r:"AI Engineer",c:"#1fa87a",s:"Belum dilibatkan",t:"Tidak ada tugas di Fase 1 (belum ada fitur AI).",o:"-",d:"Keputusan fitur AI",x:"37%",y:"58%"},
+{id:"oliver",n:"OLIVER",r:"Animation Director",c:"#e39a2d",s:"Menunggu VO-001",t:"VO-003: animasi idle, transisi status, interaksi meja.",o:"Spesifikasi dan aset animasi CSS/SVG",d:"VO-001",x:"71%",y:"58%"},
+{id:"victor",n:"VICTOR",r:"QA & Security Engineer",c:"#d65b4a",s:"Menunggu VO-002 dan VO-003",t:"VO-004: uji fungsi, responsivitas, keamanan dasar.",o:"Laporan pengujian",d:"VO-002, VO-003",x:"37%",y:"79%"}
 ];
 var plan=document.getElementById("plan"),panel=document.getElementById("panel");
 function show(m){
